@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovusUI Visual Editor (Schema v1)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">◆</span>
+        <span>NovusUI Visual Editor</span>
+        <span class="badge">v1</span>
+    </div>
+    <div class="toolbar-group">
+        <label>Doc ID <input id="doc-id" type="text" value="welcome_ui"></label>
+        <label>Page
+            <select id="page-select"></select>
+        </label>
+        <button id="btn-add-page" title="Add Page">+ Page</button>
+    </div>
+    <div class="toolbar-group">
+        <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
+        <label class="checkbox"><input id="snap-grid" type="checkbox" checked> Snap 10px</label>
+    </div>
+    <div class="toolbar-group">
+        <button id="btn-import-json">Import JSON</button>
+        <button id="btn-export-json">Export JSON</button>
+        <input id="file-import" type="file" accept=".json" hidden>
+    </div>
+    <div class="toolbar-group bridge-group">
+        <input id="bridge-url" type="text" value="http://127.0.0.1:4176" title="Live Preview Bridge URL">
+        <input id="bridge-token" type="password" placeholder="Bridge Token" title="Bearer Token">
+        <button id="btn-push-preview" class="primary">Push Live Preview</button>
+    </div>
+</header>
+
+<main class="workspace">
+    <aside class="panel left-panel">
+        <section class="section">
+            <h3>Component Palette</h3>
+            <div class="palette" id="palette">
+                <button data-type="PANEL">Panel</button>
+                <button data-type="TEXT">Text</button>
+                <button data-type="IMAGE">Image</button>
+                <button data-type="ITEM">Item</button>
+                <button data-type="BUTTON">Button</button>
+                <button data-type="LIST_CONTAINER">List</button>
+                <button data-type="SCROLL_CONTAINER">Scroll</button>
+                <button data-type="INPUT_BOX">Input Box</button>
+            </div>
+        </section>
+        <section class="section hierarchy-section">
+            <h3>Hierarchy</h3>
+            <div id="hierarchy-tree" class="hierarchy-tree"></div>
+        </section>
+    </aside>
+
+    <section class="canvas-stage">
+        <div class="canvas-meta">
+            <span id="canvas-dims">1920 × 1080</span>
+            <span id="bridge-status" class="status-pill">Bridge: Idle</span>
+        </div>
+        <div class="canvas-wrapper">
+            <div id="canvas" class="canvas"></div>
+        </div>
+    </section>
+
+    <aside class="panel right-panel">
+        <section class="section">
+            <div class="inspector-header">
+                <h3>Inspector</h3>
+                <button id="btn-delete-node" class="danger">Delete</button>
+            </div>
+            <div id="inspector-empty" class="muted">Select a component on the canvas or hierarchy.</div>
+            <form id="inspector-form" class="inspector-form" hidden>
+                <label>ID <input name="id" type="text" required></label>
+                <label>Type
+                    <select name="type">
+                        <option value="PANEL">PANEL</option>
+                        <option value="TEXT">TEXT</option>
+                        <option value="IMAGE">IMAGE</option>
+                        <option value="ITEM">ITEM</option>
+                        <option value="BUTTON">BUTTON</option>
+                        <option value="LIST_CONTAINER">LIST_CONTAINER</option>
+                        <option value="SCROLL_CONTAINER">SCROLL_CONTAINER</option>
+                        <option value="INPUT_BOX">INPUT_BOX</option>
+                    </select>
+                </label>
+                <div class="grid-2">
+                    <label>X <input name="x" type="number" step="1"></label>
+                    <label>Y <input name="y" type="number" step="1"></label>
+                    <label>Width <input name="width" type="number" step="1" min="1"></label>
+                    <label>Height <input name="height" type="number" step="1" min="1"></label>
+                </div>
+                <div class="grid-2">
+                    <label>Z-Order <input name="zOrder" type="number" step="1"></label>
+                    <label>Font Size <input name="fontSize" type="number" step="1" min="6"></label>
+                </div>
+                <label>Anchor
+                    <select name="anchor">
+                        <option value="TOP_LEFT">TOP_LEFT</option>
+                        <option value="TOP_CENTER">TOP_CENTER</option>
+                        <option value="CENTER">CENTER</option>
+                        <option value="BOTTOM_CENTER">BOTTOM_CENTER</option>
+                    </select>
+                </label>
+                <div class="grid-2">
+                    <label>Background <input name="background" type="text" placeholder="#1E293B"></label>
+                    <label>Text Color <input name="color" type="text" placeholder="#F8FAFC"></label>
+                </div>
+                <div class="grid-2">
+                    <label>Border Color <input name="borderColor" type="text" placeholder="#38BDF8"></label>
+                    <label>Opacity <input name="opacity" type="number" step="0.05" min="0" max="1"></label>
+                </div>
+                <label>Text / Label <input name="text" type="text"></label>
+                <label>Asset ID <input name="asset" type="text" placeholder="novusui:bg_panel"></label>
+                <label>Item ID <input name="item" type="text" placeholder="minecraft:diamond"></label>
+                <label>Placeholder <input name="placeholder" type="text"></label>
+                <label>Actions (comma-separated) <input name="actions" type="text" placeholder="close, page:shop"></label>
+                <div class="align-tools">
+                    <span>Align:</span>
+                    <button type="button" data-align="left">Left</button>
+                    <button type="button" data-align="center-x">Center X</button>
+                    <button type="button" data-align="center-y">Center Y</button>
+                </div>
+            </form>
+        </section>
+    </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

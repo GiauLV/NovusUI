@@ -1,0 +1,11 @@
+name: NovusUI-Examples
+version: 0.1.0-SNAPSHOT
+main: dev.novus.ui.examples.ShopExamplePlugin
+api-version: "1.21"
+depend: [NovusUI]
+description: Example plugin demonstrating the NovusUI Java-first public API.
+
+commands:
+  shopui:
+    description: Opens the NovusUI example shop
+    usage: /shopui

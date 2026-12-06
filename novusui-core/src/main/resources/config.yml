@@ -1,0 +1,20 @@
+# NovusUI Configuration
+renderer: screen
+update-rate-hz: 20
+reduced-motion: false
+
+pack:
+  # auto | itemsadder | nexo | craftengine | standalone
+  provider: auto
+  # Never silently execute /iazip by default
+  auto-rebuild: false
+
+live-preview-bridge:
+  enabled: false
+  host: "127.0.0.1"
+  port: 4176
+  # Set a strong random token before enabling the live preview bridge
+  token: ""
+
+debug:
+  hash-uuids: true

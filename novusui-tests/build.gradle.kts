@@ -1,0 +1,15 @@
+dependencies {
+    testImplementation(project(":novusui-api"))
+    testImplementation(project(":novusui-document"))
+    testImplementation(project(":novusui-layout"))
+    testImplementation(project(":novusui-animation"))
+    testImplementation(project(":novusui-input"))
+    testImplementation(project(":novusui-render-api"))
+    testImplementation(project(":novusui-render-screen"))
+    testImplementation(project(":novusui-render-world"))
+    testImplementation(project(":novusui-assets"))
+    testImplementation(project(":novusui-pack"))
+    testImplementation(project(":novusui-integrations"))
+    testImplementation(project(":novusui-core"))
+    testImplementation("io.papermc.paper:paper-api:${property("paperApiVersion")}")
+}

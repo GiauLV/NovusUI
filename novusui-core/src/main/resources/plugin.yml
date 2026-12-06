@@ -1,0 +1,48 @@
+name: NovusUI
+version: 0.1.0-SNAPSHOT
+main: dev.novus.ui.core.NovusUIPlugin
+api-version: "1.21"
+description: Original high-performance Paper UI engine with screen & world renderers and visual editor.
+authors: [NovusMC]
+softdepend:
+  - PacketEvents
+  - ViaVersion
+  - PlaceholderAPI
+  - ItemsAdder
+  - Nexo
+  - CraftEngine
+  - Oraxen
+  - floodgate
+
+commands:
+  novusui:
+    description: Primary NovusUI command
+    aliases: [novusgui]
+    usage: /novusui <open|close|list|setup|edit|import|iazip|pack|doctor|debug|reload>
+    permission: novusui.use
+
+permissions:
+  novusui.use:
+    description: Allow opening and interacting with NovusUI pages
+    default: true
+  novusui.setup:
+    description: Allow using the in-game visual setup editor
+    default: op
+  novusui.import:
+    description: Allow scanning and importing external UI assets
+    default: op
+  novusui.pack.stage:
+    description: Allow building and staging resource packs
+    default: op
+  novusui.debug:
+    description: Allow running NovusUI diagnostics and traces
+    default: op
+  novusui.admin:
+    description: Full NovusUI administrative access
+    default: op
+    children:
+      novusui.use: true
+      novusui.setup: true
+      novusui.import: true
+      novusui.pack.stage: true
+      novusui.debug: true
